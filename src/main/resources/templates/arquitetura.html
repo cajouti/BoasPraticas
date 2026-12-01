@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MER & Pilares da API</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-transition">
+<header class="navbar">
+    <div class="nav-left">
+        <button id="toggleSidebar" class="btn-menu">☰ Menu</button>
+        <h1>DevGuide: Dados & APIs</h1>
+    </div>
+    <nav class="nav-links">
+        <a th:href="@{/}">1. Boas Práticas & POO</a>
+        <a th:href="@{/arquitetura}">2. MER & Pilares API</a>
+        <a th:href="@{/pratica}">3. Banco & Homenagem</a>
+        <button id="btnTema" class="btn-tema" title="Alternar Tema">🌙 Modo Escuro</button>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside id="sidebar" class="sidebar">
+        <h3>Tópicos da Página</h3>
+        <ul>
+            <li><a href="#mer">Modelo Entidade-Relacionamento</a></li>
+            <li><a href="#pilares-api">Pilares de uma API REST</a></li>
+            <li><a th:href="@{/}">← Voltar para Tela 1</a></li>
+            <li><a th:href="@{/pratica}">Ir para Tela 3 →</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <section id="mer" class="hero-section">
+            <article>
+                <h2>MER (Modelo Entidade-Relacionamento)</h2>
+                <p>Antes de criar tabelas no MySQL (<code>boas_praticas_db</code>), o MER define como os dados se estruturam:</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Entidades</h3>
+                        <p>Representam objetos ou conceitos que viram tabelas (ex: <code>Usuario</code>, <code>Artigo</code>).</p>
+                    </div>
+                    <div class="card">
+                        <h3>Atributos</h3>
+                        <p>São as características das entidades que viram colunas (ex: <code>id</code>, <code>titulo</code>, <code>data_criacao</code>).</p>
+                    </div>
+                    <div class="card">
+                        <h3>Relacionamentos</h3>
+                        <p>Definem como as tabelas se conectam (1:1, 1:N, N:N) através de Chaves Primárias (PK) e Estrangeiras (FK).</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="pilares-api">
+            <h2>Pilares de uma Boa API REST</h2>
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>1. Arquitetura Cliente-Servidor</h3>
+                    <p>Separação total entre o Frontend (interface) e o Backend (regras e banco de dados).</p>
+                </article>
+                <article class="card">
+                    <h3>2. Stateless (Sem Estado)</h3>
+                    <p>Cada requisição HTTP contém todas as informações necessárias; o servidor não guarda sessão do cliente.</p>
+                </article>
+                <article class="card">
+                    <h3>3. Interface Uniforme</h3>
+                    <p>Uso padronizado de verbos HTTP (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>) e Status Codes (200, 201, 404).</p>
+                </article>
+                <article class="card">
+                    <h3>4. Segurança e Validação</h3>
+                    <p>Proteção de endpoints, validação de entradas e tratamento adequado de exceções.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+</div>
+
+<button id="btnTopo" class="btn-topo" title="Voltar ao topo">▲</button>
+
+<footer>
+    <p>Projeto Java 17 + Spring Boot + Thymeleaf | Banco: boas_praticas_db</p>
+</footer>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

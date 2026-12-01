@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitetura na Prática & Homenagem</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-transition">
+<header class="navbar">
+    <div class="nav-left">
+        <button id="toggleSidebar" class="btn-menu">☰ Menu</button>
+        <h1>DevGuide: Prática & Gratidão</h1>
+    </div>
+    <nav class="nav-links">
+        <a th:href="@{/}">1. Boas Práticas & POO</a>
+        <a th:href="@{/arquitetura}">2. MER & Pilares API</a>
+        <a th:href="@{/pratica}">3. Banco & Homenagem</a>
+        <button id="btnTema" class="btn-tema" title="Alternar Tema">🌙 Modo Escuro</button>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside id="sidebar" class="sidebar">
+        <h3>Tópicos da Página</h3>
+        <ul>
+            <li><a href="#fluxo-spring">Como o Spring Conecta Tudo</a></li>
+            <li><a href="#agradecimento">Agradecimento aos Mestres</a></li>
+            <li><a th:href="@{/}">← Voltar ao Início</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <section id="fluxo-spring" class="hero-section">
+            <article>
+                <h2>Como o Java e o MySQL Trabalham Juntos</h2>
+                <p>Neste projeto, aplicamos boas práticas separando cada responsabilidade em camadas:</p>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>Camada View (Thymeleaf)</h3>
+                        <p>Exibe as telas HTML, CSS e JS para o usuário de forma limpa e responsiva.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Camada Controller</h3>
+                        <p>Recebe as rotas do navegador (<code>@GetMapping</code>) e decide qual tela entregar.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Camada Model & JPA</h3>
+                        <p>Transforma classes Java (POO) diretamente em tabelas dentro do banco <code>boas_praticas_db</code>.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="hero-section">
+            <h2>Anotações Salvas no MySQL (boas_praticas_db)</h2>
+            <p>Estes cartões estão vindo diretamente do seu banco de dados local:</p>
+
+            <!-- Lista de Conceitos vindos do Banco -->
+            <div class="cards-grid" style="margin-bottom: 2rem;">
+                <div class="card" th:each="item : ${listaConceitos}">
+                    <small style="color: var(--border-accent); font-weight: bold;" th:text="${item.categoria}"></small>
+                    <h3 th:text="${item.titulo}"></h3>
+                    <p th:text="${item.descricao}"></p>
+                </div>
+            </div>
+
+            <!-- Formulário para inserir novo registro no MySQL -->
+            <h3>Adicionar Nova Boa Prática ao Banco</h3>
+            <form th:action="@{/salvar-conceito}" th:object="${novoConceito}" method="post" style="display: flex; flex-direction: column; gap: 0.8rem; max-width: 500px;">
+                <input type="text" th:field="*{titulo}" placeholder="Título (ex: Polimorfismo)" required style="padding: 0.6rem; border-radius: 4px; border: 1px solid #ccc;">
+                <input type="text" th:field="*{categoria}" placeholder="Categoria (ex: POO, MER, API)" required style="padding: 0.6rem; border-radius: 4px; border: 1px solid #ccc;">
+                <textarea th:field="*{descricao}" placeholder="Explicação resumida..." required rows="3" style="padding: 0.6rem; border-radius: 4px; border: 1px solid #ccc;"></textarea>
+                <button type="submit" class="btn-primary">Salvar no MySQL</button>
+            </form>
+        </section>
+
+
+        <section id="agradecimento" class="hero-section card-homenagem">
+            <article>
+                <h2>🎓 Agradecimento Especial aos Professores</h2>
+                <p>
+                    Nenhum código bem estruturado nasce sozinho. Dedico este projeto a todos os <strong>professores e mestres</strong> que me orientam e apoiam — tanto dentro da sala de aula na ETEC quanto fora dela.
+                </p>
+                <p>
+                    Obrigado pela paciência ao ensinar a lógica, pela dedicação ao revisar cada erro de compilação e por mostrarem que programar vai muito além de escrever linhas de código: é resolver problemas com ética, clareza e propósito.
+                </p>
+                <button id="btnAplauso" class="btn-primary">👏 Enviar Reconhecimento</button>
+                <p id="msgAplauso" class="destaque-oculto"></p>
+            </article>
+        </section>
+    </main>
+</div>
+
+<button id="btnTopo" class="btn-topo" title="Voltar ao topo">▲</button>
+
+<footer>
+    <p>Projeto Java 17 + Spring Boot + Thymeleaf | Banco: boas_praticas_db</p>
+</footer>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

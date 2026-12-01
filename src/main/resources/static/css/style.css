@@ -1,0 +1,114 @@
+:root {
+    --bg-body: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-main: #333333;
+    --text-title: #0f172a;
+    --border-accent: #2563eb;
+    --carousel-bg: #e2e8f0;
+    --shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Tema Escuro (Redução de Luz Azul) */
+body.dark-mode {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-main: #e2d9c8; /* Tom levemente amarelado/quente para conforto visual */
+    --text-title: #f5ebd6;
+    --border-accent: #f59e0b; /* Âmbar suave no lugar do azul forte */
+    --carousel-bg: #262626;
+    --shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg-body);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Animação de Transição de Entrada e Saída */
+.page-transition {
+    animation: fadeSlideIn 0.45s ease-out forwards;
+}
+
+.page-exit {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; color: #fff; padding: 1rem 2rem; flex-wrap: wrap; gap: 1rem; }
+.nav-left { display: flex; align-items: center; gap: 1rem; }
+.nav-links { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: #38bdf8; }
+.btn-menu, .btn-tema { background: #334155; color: #fff; border: none; padding: 0.5rem 0.9rem; cursor: pointer; border-radius: 5px; font-weight: 500; }
+.btn-tema:hover { background: #475569; }
+
+/* Layout com Sidebar */
+.layout { display: flex; flex: 1; }
+.sidebar { width: 240px; background: #0f172a; color: #fff; padding: 1.5rem; transition: 0.3s; }
+.sidebar.hidden { display: none; }
+.sidebar ul { list-style: none; margin-top: 1rem; }
+.sidebar li { margin-bottom: 0.8rem; }
+.sidebar a { color: #94a3b8; text-decoration: none; }
+.sidebar a:hover { color: #fff; }
+
+/* Conteúdo Principal */
+.content { flex: 1; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+.hero-section { background: var(--bg-card); padding: 2rem; border-radius: 8px; box-shadow: var(--shadow); margin-bottom: 2rem; transition: background-color 0.3s; }
+h2 { margin-bottom: 1rem; color: var(--text-title); }
+h3 { margin-bottom: 0.5rem; color: var(--text-title); }
+p { line-height: 1.6; margin-bottom: 1rem; }
+
+/* Botões e Cartões */
+.btn-primary { background: var(--border-accent); color: #fff; border: none; padding: 0.7rem 1.2rem; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-primary:hover { opacity: 0.9; }
+.destaque-oculto { margin-top: 1rem; font-weight: bold; color: #10b981; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.card { background: var(--bg-card); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--border-accent); box-shadow: var(--shadow); }
+.card-homenagem { border-top: 4px solid var(--border-accent); }
+
+/* Carrossel */
+.carousel-container { position: relative; display: flex; align-items: center; background: var(--carousel-bg); padding: 1.5rem; border-radius: 8px; }
+.carousel-track { width: 100%; overflow: hidden; }
+.slide { display: none; }
+.slide.active { display: block; animation: fadeIn 0.4s; }
+.carousel-btn { background: #1e293b; color: #fff; border: none; padding: 0.8rem; cursor: pointer; border-radius: 50%; margin: 0 0.5rem; }
+
+@keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* Botão Flutuante Voltar ao Topo */
+.btn-topo {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--border-accent);
+    color: #fff;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+    z-index: 1000;
+}
+.btn-topo.show { opacity: 1; visibility: visible; }
+.btn-topo:hover { transform: translateY(-3px); }
+
+/* Footer */
+footer { background: #1e293b; color: #94a3b8; text-align: center; padding: 1rem; margin-top: auto; }

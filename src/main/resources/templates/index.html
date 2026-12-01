@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boas Práticas & POO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page-transition">
+<header class="navbar">
+    <div class="nav-left">
+    <button id="toggleSidebar" class="btn-menu">☰ Menu</button>
+    <h1>DevGuide: Código Limpo & POO</h1>
+    </div>
+    <nav class="nav-links">
+        <a th:href="@{/}">Boas Práticas & POO</a>
+        <a th:href="@{/arquitetura}">MER & Pilares API</a>
+        <a th:href="@{/pratica}">3. Banco & Homenagem</a>
+        <button id="btnTema" class="btn-tema" title="Alternar Tema">🌙 Modo Escuro</button>
+    </nav>
+</header>
+
+<div class="layout">
+    <aside id="sidebar" class="sidebar">
+        <h3>Navegação Rápida</h3>
+        <ul>
+            <li><a href="#boas-praticas">Por que Boas Práticas?</a></li>
+            <li><a href="#pilares-poo">4 Pilares da POO</a></li>
+            <li><a th:href="@{/arquitetura}">Ir para Tela 2 →</a></li>
+            <li><a th:href="@{/pratica}">Ir para Tela 3 →</a></li>
+        </ul>
+    </aside>
+
+    <main class="content">
+        <section id="boas-praticas" class="hero-section">
+            <article>
+                <h2>Por que Boas Práticas de Codificação são Importantes?</h2>
+                <p>Escrever código limpo reduz custos de manutenção, evita bugs em cascata e permite que qualquer desenvolvedor entenda a regra de negócio rapidamente.</p>
+                <button id="btnDica" class="btn-primary">Ver Dica de Clean Code</button>
+                <p id="textoDica" class="destaque-oculto"></p>
+            </article>
+        </section>
+
+        <section id="pilares-poo">
+            <h2>Os 4 Pilares da Programação Orientada a Objetos</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev" onclick="mudarSlide(-1)">&#10094;</button>
+                <div class="carousel-track" id="carouselTrack">
+                    <article class="card slide">
+                        <h3>1. Abstração</h3>
+                        <p>Focar apenas nos atributos e métodos essenciais de um objeto do mundo real, ignorando detalhes irrelevantes para o sistema.</p>
+                    </article>
+                    <article class="card slide">
+                        <h3>2. Encapsulamento</h3>
+                        <p>Proteger os dados internos da classe (usando <code>private</code>) e liberar acesso controlado via métodos (getters/setters).</p>
+                    </article>
+                    <article class="card slide">
+                        <h3>3. Herança</h3>
+                        <p>Permitir que uma classe filha reaproveite atributos e comportamentos de uma classe mãe, evitando repetição de código.</p>
+                    </article>
+                    <article class="card slide">
+                        <h3>4. Polimorfismo</h3>
+                        <p>Capacidade de um mesmo método assumir diferentes comportamentos dependendo da classe que o executa.</p>
+                    </article>
+                </div>
+                <button class="carousel-btn next" onclick="mudarSlide(1)">&#10095;</button>
+            </div>
+        </section>
+    </main>
+</div>
+
+<button id="btnTopo" class="btn-topo" title="Voltar ao topo">▲</button>
+
+<footer>
+    <p>Projeto Java 17 + Spring Boot + Thymeleaf | Banco: boas_praticas_db</p>
+</footer>
+
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>
