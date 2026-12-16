@@ -38,10 +38,7 @@ O sistema é dividido em **3 telas interativas** com navegação fluida, suporte
      CREATE DATABASE boas_praticas;
      ```
      (ou deixar o Spring criar) com usuário root e senha 1234 na porta 3306 (ou alterar o application.properties conforme o ambiente local)
-2. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/cajouti/BoasPraticas.git
-   ```
+
 3. **Execute a aplicação:**
    * Abra o projeto no **IntelliJ IDEA** e execute a classe `BoasPraticasApplication.java` (ou rode no terminal do Intellij Idea `./gradlew bootRun`).
    * As tabelas e os registros iniciais serão criados automaticamente pelo Hibernate/JPA.
